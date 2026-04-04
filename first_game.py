@@ -37,7 +37,9 @@ def Polish_notation(string_task):
     stack_word = []
     stack_prior = {'**': 3, '*': 2, '//': 2, '/': 2, '%': 2, '+': 1, '-': 1}
     i = 0
-    while i != len(string_task):
+    # 2+2
+    print(string_task)
+    while i < len(string_task):
         str_digit = ""
         
         while i < len(string_task) and string_task[i].isdigit():
@@ -46,9 +48,7 @@ def Polish_notation(string_task):
         
         if str_digit != '':
             stack_digit.append(int(str_digit))
-        else:
-            if i >= len(string_task):
-                break
+        elif i < len(string_task):
             operator = ''
             if string_task[i] == '*' and string_task[i + 1] == '*':
                 i += 1
@@ -64,7 +64,8 @@ def Polish_notation(string_task):
                 del stack_word[-1]
                 stack_word.append(operator)
             else : stack_word.append(operator)
-        i += 1
+            i += 1
+
         print(stack_digit, stack_word)
     
     while len(stack_word) != 0:
@@ -72,13 +73,16 @@ def Polish_notation(string_task):
         del stack_word[-1]
     stack_new = []
     for i in stack_digit:
+        print(stack_new)
         if str(i).isdigit():
             stack_new.append(i)
         else:
+            
             znak = i
             rez = Move(stack_new, znak)
+            print(stack_new)
             del stack_new[-1]
-            del stack_new[-2]
+            del stack_new[-1]
             stack_new.append(rez)
     return stack_new[0]
             
@@ -86,6 +90,7 @@ def Polish_notation(string_task):
 
 
 def Move(stack_new, znak):
+
     if znak == '**':
         rez = stack_new[-1] ** stack_new[-2]
     elif znak == '*':
