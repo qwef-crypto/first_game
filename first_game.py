@@ -1,4 +1,5 @@
 import operator
+import random
 def first_game(sort_rating):
     print('Начинается первая игра')
     print('правила игры:')
@@ -12,7 +13,38 @@ def first_game(sort_rating):
         while check(string_task) == False:
             string_task = input("выполни корректный ввод")
         rez = Polish_notation(string_task)
-        print(rez)
+
+        while True:
+            wrong_num = random.randint(1, 100)
+            if wrong_num != rez:
+                break
+        random_num = random.randint(1, 10)
+        if random_num >= 1 and random_num <= 7:
+            sort_rating[key] += 1
+            print(rez)
+            print(f'игрок номер {key} дал правильный ответ!')
+            
+        else:
+            print(wrong_num)
+            print('Неправильный ответ')
+            
+    print('баллы игроков', sort_rating)
+    print('Пользователь, хочешь ли ты отдать кому-нибудь балл?')
+    unswer = input('введите ответ')
+    if unswer == 'да':
+        name = input('введи имя этого игрока')
+        sort_rating[name] += 1
+    min_value = min(sort_rating.values())
+    min_keys = [i for i, k in sort_rating.items() if k == min_value]
+    if len(min_keys) > 1:
+        loser = input('у некоторых игроков одинаковое количество минимальных баллов, введи имя того, кого хочешь выкинуть из игры:')
+        del sort_rating[loser]
+    else:
+        del sort_rating[min_keys[0]]
+    print(sort_rating)
+    
+
+
         
 
 
@@ -37,8 +69,7 @@ def Polish_notation(string_task):
     stack_word = []
     stack_prior = {'**': 3, '*': 2, '//': 2, '/': 2, '%': 2, '+': 1, '-': 1}
     i = 0
-    # 2+2
-    print(string_task)
+    
     while i < len(string_task):
         str_digit = ""
         
@@ -66,21 +97,19 @@ def Polish_notation(string_task):
             else : stack_word.append(operator)
             i += 1
 
-        print(stack_digit, stack_word)
+        
     
     while len(stack_word) != 0:
         stack_digit.append(stack_word[-1])
         del stack_word[-1]
     stack_new = []
     for i in stack_digit:
-        print(stack_new)
         if str(i).isdigit():
             stack_new.append(i)
         else:
             
             znak = i
             rez = Move(stack_new, znak)
-            print(stack_new)
             del stack_new[-1]
             del stack_new[-1]
             stack_new.append(rez)
