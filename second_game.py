@@ -1,5 +1,6 @@
 import random
 import time
+import funkshens
 def second_game(sort_rating):
     dict_true = {
         "Встали человечки дружно в ряд, обо всём нам говорят": "буквы", 
@@ -47,32 +48,22 @@ def second_game(sort_rating):
     print('Игрокам задается загадка, их задача отгадать. После завершения игры, пользователю дают выбор кому отдать балл».')
     for i in sort_rating.keys():
         print('Игрок:', i)
+        time.sleep(1)
         riddle = random.choice(list(dict_true.keys()))
         correct = dict_true[riddle]
         wrong = dict_false[riddle]
         del dict_true[riddle]
         del dict_false[riddle]
         print(f'Загадка: {riddle}')
+        time.sleep(1)
         random_num = random.randint(1, 10)
         if random_num >= 1 and random_num <= 7:
             sort_rating[i] += 1
-            print(f'игрок номер {i} угадал! Правильный ответ: {correct}')
+            print(f'игрок {i} угадал! Правильный ответ: {correct}')
+            time.sleep(1)
         else:
             wrong_word = random.choice(wrong)
-            print(f'игрок номер {i} не угадал! Неправильный ответ: {wrong_word}')
-    print('баллы игроков', sort_rating)
-    print('Пользователь, хочешь ли ты отдать кому-нибудь балл?')
-    unswer = input('введите ответ')
-    if unswer == 'да':
-        name = input('введи имя этого игрока')
-        sort_rating[name] += 1
-    min_value = min(sort_rating.values())
-    min_keys = [i for i, k in sort_rating.items() if k == min_value]
-    if len(min_keys) > 1:
-        loser = input('у некоторых игроков одинаковое количество минимальных баллов, введи имя того, кого хочешь выкинуть из игры:')
-        del sort_rating[loser]
-    else:
-        del sort_rating[min_keys[0]]
-    print(sort_rating)
+            print(f'игрок {i} не угадал!Неправильный ответ: {wrong_word}. Правильный ответ: {correct}')
+    funkshens.itogi(sort_rating)
 
  

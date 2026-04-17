@@ -1,10 +1,15 @@
 import operator
 import random
+import time
+import funkshens
 def first_game(sort_rating):
     print('Начинается первая игра')
+    time.sleep(1)
     print('правила игры:')
+    time.sleep(1)
     print('На экране появляются по одному несколько примеров. Задача игроков дать правильный ответ. " \
         "Пользователь может дать +1 балл тому, кто быстрее всего отвечал.')
+    time.sleep(1)
     for key in sort_rating.keys():
         print('Игрок:', key)
         string_task = input('введи строчку с математическим примером без пробелов, при в' \
@@ -27,24 +32,9 @@ def first_game(sort_rating):
         else:
             print(wrong_num)
             print('Неправильный ответ')
-            
-    print('баллы игроков', sort_rating)
-    print('Пользователь, хочешь ли ты отдать кому-нибудь балл?')
-    unswer = input('введите ответ')
-    if unswer == 'да':
-        name = input('введи имя этого игрока')
-        sort_rating[name] += 1
-    min_value = min(sort_rating.values())
-    min_keys = [i for i, k in sort_rating.items() if k == min_value]
-    if len(min_keys) > 1:
-        loser = input('у некоторых игроков одинаковое количество минимальных баллов, введи имя того, кого хочешь выкинуть из игры:')
-        del sort_rating[loser]
-    else:
-        del sort_rating[min_keys[0]]
-    print(sort_rating)
+
+    funkshens.itogi(sort_rating)
     
-
-
         
 
 
