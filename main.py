@@ -3,6 +3,7 @@ import first_game
 import second_game
 import third_game
 import fourth_game
+import fifth_game
 def main():
     print("Добро пожаловать в игру! Рад тебя здесь видеть")
     time.sleep(1)
@@ -38,11 +39,12 @@ def main():
 #           "в IT компании. Умеет общаться и договариваться с людьми, быстро печатает, отлично считает в уме.")
 #     time.sleep(5)
 #     print("Начинается первая игра")
-    players = {"Влад": 0, 'Даша': 0, "Лера": 0, 'Никита': 0, 'Зарина': 0}
+    players = {"Влад": 0, 'Даша': 0}
     # first_game.first_game(players)
     # second_game.second_game(players)
     # third_game.third_game(players)
     fourth_game.fourth_game(players)
+    fifth_game.fifth_game(players)
     
     # dict_true = {
     #     "Встали человечки дружно в ряд, обо всём нам говорят": "буквы", 
