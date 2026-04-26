@@ -39,11 +39,11 @@ def main():
 #           "в IT компании. Умеет общаться и договариваться с людьми, быстро печатает, отлично считает в уме.")
 #     time.sleep(5)
 #     print("Начинается первая игра")
-    players = {"Влад": 0, 'Даша': 0}
+    players = {"Влад": 0}
     # first_game.first_game(players)
     # second_game.second_game(players)
     # third_game.third_game(players)
-    fourth_game.fourth_game(players)
+    # fourth_game.fourth_game(players)
     fifth_game.fifth_game(players)
     
     # dict_true = {

@@ -9,11 +9,12 @@ def output_reting(rating):
 def itogi(sort_rating):
     print('баллы игроков', sort_rating)
     time.sleep(1)
-    print('Пользователь, хочешь ли ты отдать кому-нибудь балл?')
-    unswer = input('введите ответ')
-    if unswer == 'да':
-        name = input('введи имя этого игрока')
-        sort_rating[name] += 1
+    if len(sort_rating) > 2:
+        print('Пользователь, хочешь ли ты отдать кому-нибудь балл?')
+        unswer = input('введите ответ')
+        if unswer == 'да':
+            name = input('введи имя этого игрока')
+            sort_rating[name] += 1
     min_value = min(sort_rating.values())
     min_keys = [i for i, k in sort_rating.items() if k == min_value]
     if len(min_keys) > 1:
