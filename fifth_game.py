@@ -33,7 +33,7 @@ def fifth_game(sort_rating):
     time.sleep(1)
     print('правила игры:')
     time.sleep(1)
-    print('Игрокам дается количество букв в слове, они должны отгадать слово, называя по одной букве, пока не будет достроена висельница ')
+    print('Игрок выберает для вас рандомное слово, чтобы вы не смогли угадать. Если вы отгадаете, игрок проигрывает. Если не угадали, игрок выигрывает')
     time.sleep(4)
 
     game_list = ['питон', 'яблоко', 'солнце', "заяц"]
@@ -47,27 +47,28 @@ def fifth_game(sort_rating):
         print(user_word)
         
         letter = input('Введите букву:')
-        open_user_word(secret, user_word, letter)
-        # if letter in used_letter:
-        #     print("Вы уже использовали эту букву")
-        #     continue
+        if letter in used_letter:
+            print("Вы уже использовали эту букву")
+            continue
         used_letter.append(letter)
         new_user_word = open_user_word(secret, user_word, letter)
 
         if new_user_word == user_word:
             print(f'буквы {letter} нет в слове')
-            print(f'Осталось попыток: {turns}')
             turns -= 1
+            print(f'Осталось попыток: {turns}')
         else:
             print(f'Да! Буква {letter} есть в слове')
             user_word = new_user_word
         if '_' not in user_word:
             print('Вы угадали слово')
+            print(f'На этом игра завершена. Игрок {list(sort_rating.keys())[0]} дошел до финала и почти выиграл. Но, к сожалению, он не поступает в вуз')
             break
     if turns == 0:
+        output_game(turns)
         print(f'вы проиграли эту игру. Загаданное слово было: {secret}')
         time.sleep(2)
-        print('На этом игра завершена. Игрок не поступает в вуз')
+        print(f'Игрок {list(sort_rating.keys())[0]} выиграл эту игру и единсвенный дошел до финала. Поздравляем игрока, он поступил в вуз')
     
 
 

@@ -255,28 +255,31 @@ def fourth_game(sort_rating):
                 time.sleep(1)
                 all_checks(board, user1_symbol)
         
-            if check_winner(board) == 1:  
+            if check_winner(board) == 1:
+                output(board)  
                 if user_symbol == "X":
                     print('Ты победил')
                 else:
                     print('игрок победил')
                     sort_rating[i] += 1
-                output(board)
+                
                 break
 
             elif check_winner(board) == 0: 
+                output(board)
                 if user_symbol == "0":
                     print('Ты победил')
                 
                 else:
                     print('игрок победил')
                     sort_rating[i] += 1
-                output(board)
+               
                 break
 
             elif check_winner(board) == -1: 
-                print('Ничья')
                 output(board)
+                print('Ничья')
+               
                 break
             
             if current_symbol == 'X':
