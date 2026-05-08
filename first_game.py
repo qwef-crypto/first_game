@@ -14,7 +14,7 @@ def first_game(sort_rating):
         time.sleep(2)
         print('Игрок:', key)
         string_task = input('введи строчку с математическим примером без пробелов, при в' \
-        'воде можно использовать: * , /, //, **, +, -, %')
+        'воде можно использовать: * , /, //, **, +, -, %: ')
         
         while check(string_task) == False:
             string_task = input("выполни корректный ввод")

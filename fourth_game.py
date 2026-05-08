@@ -222,7 +222,7 @@ def fourth_game(sort_rating):
         
         print(f"в этом раунде ты играешь с игроком {i}")
         time.sleep(2)
-        user = input("Введи за что ты будешь играть, введи либо X , либо 0:")
+        user = input("Введи за что ты будешь играть, введи либо X , либо 0: ").strip()
         if user == 'X':
             print("Ты играешь за крестики, твой противник за нолики")
             user_symbol = 'X'
@@ -240,8 +240,8 @@ def fourth_game(sort_rating):
                 time.sleep(1)
                 while True:
                     try:
-                        stroka = int(input('Ведите номер строки(0-2)'))
-                        stolb = int(input('Введите номер столбца(0-2)'))
+                        stroka = int(input('Ведите номер строки(0-2): '))
+                        stolb = int(input('Введите номер столбца(0-2): '))
                         if stroka >= 0 and stroka <=2 and stolb >= 0 and stolb <= 2:
                             if board[stroka][stolb] == ' ':
                                 board[stroka][stolb] = user_symbol

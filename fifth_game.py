@@ -33,7 +33,7 @@ def fifth_game(sort_rating):
     time.sleep(1)
     print('правила игры:')
     time.sleep(1)
-    print('Игрок выберает для вас рандомное слово, чтобы вы не смогли угадать. Если вы отгадаете, игрок проигрывает. Если не угадали, игрок выигрывает')
+    print('Игрок выбирает для вас рандомное слово, чтобы вы не смогли угадать. Если вы отгадаете, игрок проигрывает. Если не угадали, игрок выигрывает')
     time.sleep(4)
 
     game_list = ['питон', 'яблоко', 'солнце', "заяц"]
@@ -46,7 +46,7 @@ def fifth_game(sort_rating):
         output_game(turns)
         print(user_word)
         
-        letter = input('Введите букву:')
+        letter = input('Введите букву: ').strip().lower()
         if letter in used_letter:
             print("Вы уже использовали эту букву")
             continue
